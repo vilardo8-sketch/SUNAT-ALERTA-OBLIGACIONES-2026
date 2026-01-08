@@ -1,0 +1,9 @@
+{
+  "name": "SUNAT Pro 2026",
+  "short_name": "SUNAT2026",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1a73e8",
+  "icons": [{ "src": "cdn-icons-png.flaticon.com", "sizes": "512x512", "type": "image/png" }]
+}

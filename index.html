@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor SUNAT 2026</title>
+    <link rel="manifest" href="app.webmanifest">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h1 { color: #1a73e8; text-align: center; margin-bottom: 5px; }
+        .periodo-header { text-align: center; background: #e8f0fe; color: #1967d2; padding: 10px; border-radius: 8px; font-weight: bold; margin-bottom: 20px; }
+        .section { margin-bottom: 20px; padding: 15px; border: 1px solid #e0e0e0; border-radius: 10px; }
+        input[type="text"] { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; margin-top: 10px; transition: 0.3s; }
+        .btn-add { background: #1a73e8; color: white; }
+        .btn-add:disabled { background: #ccc; }
+        .btn-mass { background: #f8fbff; color: #1a73e8; border: 2px dashed #1a73e8; }
+        .ruc-card { border-left: 6px solid #1a73e8; background: #fff; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative; }
+        .btn-del { position: absolute; top: 10px; right: 10px; background: #ea4335; color: white; border: none; border-radius: 5px; padding: 5px 8px; cursor: pointer; }
+        .alerta-roja { background: #fce8e6; color: #d93025; padding: 8px; border-radius: 5px; font-weight: bold; margin-top: 5px; border: 1px solid #fad2cf; }
+        .alerta-naranja { color: #e37400; font-size: 14px; margin-top: 5px; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 Alertas SUNAT 2026</h1>
+        <div class="periodo-header">Periodo Tributario Actual: Diciembre 2025</div>
+
+        <!-- Agregar Individual -->
+        <div class="section">
+            <input type="text" id="rucInput" placeholder="Ingrese RUC (11 dígitos)" maxlength="11">
+            <button class="btn btn-add" onclick="agregarIndividual()">Consultar y Agregar</button>
+        </div>
+
+        <!-- Carga Masiva -->
+        <div class="section">
+            <label style="font-size: 13px; font-weight: bold;">📤 Carga Masiva (CSV):</label>
+            <input type="file" id="fileInput" accept=".csv" class="btn btn-mass">
+            <small style="display:block; margin-top:5px; color:#666;">Formato: RUC, Nombre (separado por comas)</small>
+        </div>
+
+        <div id="listaRucs"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+    </script>
+</body>
+</html>
